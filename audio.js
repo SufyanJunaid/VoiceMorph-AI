@@ -99,16 +99,21 @@ function spectrum(x,offset,n){
 }
 function analyze(x){
   const pitches=[];
-  for(let i=0;i+1024<x.length;i+=882){
-    let best=.45,lag=0,prev=0,prev2=0,energy=0;
+  // YIN cumulative mean normalized difference avoids picking short lags
+  // from the broad zero-lag peak of low-pitched voices.
+  const diff=new Float32Array(492);
+  for(let i=0;i+1516<x.length;i+=882){
+    let sum=0,lag=0,energy=0;
     for(let j=0;j<1024;j+=3)energy+=x[i+j]**2;
     if(energy<.25)continue;
-    for(let k=23;k<492;k++){
-      let corr=0;
-      for(let j=0;j<1024-k;j+=3)corr+=x[i+j]*x[i+j+k];
-      corr/=energy;
-      if(prev>best&&prev>prev2&&prev>corr){lag=k-1;best=prev}
-      prev2=prev;prev=corr;
+    for(let k=1;k<492;k++){
+      let dist=0;
+      for(let j=0;j<1024;j+=3)dist+=(x[i+j]-x[i+j+k])**2;
+      sum+=dist;
+      diff[k]=k*dist/(sum+1e-12);
+      if(k>25&&diff[k-1]<.28&&diff[k-1]<diff[k-2]&&diff[k-1]<=diff[k]){
+        lag=k-1;break;
+      }
     }
     if(lag)pitches.push(sr/lag);
   }
