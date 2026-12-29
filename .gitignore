@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+data/
+.testing/
+*.log
+model/*.pth
+*.docx
+.env*
+*.wav
+!static/demo.wav
+!fixtures/reference.wav

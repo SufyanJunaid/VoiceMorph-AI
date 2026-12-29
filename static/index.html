@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoiceMorph AI · Studio</title><link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/app.js"></script></head>
+<body><header><div class="wrap row"><div class="brand"><svg width="34" height="32" viewBox="0 0 34 32"><path d="M3 13v6m7-13v20M17 2v28M24 9v14m7-10v6" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>VoiceMorph <small>AI</small></div>
+<span class="local">● &nbsp; Local studio</span><button id="library">Samples <b id="count">0</b></button></div></header>
+<main class="wrap">
+<div class="row title"><h1>Voice studio</h1><button class="text" id="demo">▷ &nbsp; Try demo speech</button></div>
+<div class="grid">
+<section><h2>Source audio</h2>
+<div id="source"></div>
+<button id="save" class="text" disabled>＋ Save to sample collection</button>
+<div class="divider"></div>
+<div class="row"><h2>Fine-tune</h2><button id="reset" class="text">↺ Reset</button></div>
+<label>Pitch <output id="pitchVal"></output><input id="pitch" type="range" min="-12" max="12" step=".5"></label>
+<label>Speed <output id="speedVal"></output><input id="speed" type="range" min=".5" max="2" step=".01"></label>
+<label>Echo <output id="echoVal"></output><input id="echo" type="range" min="0" max=".8" step=".01"></label>
+</section>
+<section class="voices"><div class="row"><h2>Choose a voice</h2><span class="sub">08 presets</span></div>
+<div id="presets"></div>
+<div id="ai" hidden><h3>Target voice</h3><p>Use 5–15 seconds of clean, single-speaker speech.</p>
+<div id="target"></div><label><input type="checkbox" id="consent"> I have permission to convert speech into this voice.</label></div>
+<p id="description"></p>
+<button id="go" class="primary">✦ &nbsp; Transform voice</button>
+</section></div>
+<p id="status" role="status"></p>
+<section id="result" hidden>
+<div class="row"><h2 id="resultName"></h2><a class="primary" id="download" download>↓ Export WAV</a></div>
+<div id="metrics"></div>
+<div class="grid"><div id="before"></div><div id="after"></div></div>
+<details><summary>Listener evaluation</summary>
+<div class="grid">
+<div><h3>Audio quality</h3><p>One score per listener, from bad (1) to excellent (5).</p><div id="ratings"></div><p id="mos"></p></div>
+<div><h3>Word error rate</h3><input id="reference" dir="auto" placeholder="Original words" aria-label="Original words"><input id="heard" dir="auto" placeholder="Words heard in output" aria-label="Words heard in output"><button id="wer">Calculate WER</button> <strong id="rate"></strong></div>
+</div></details>
+</section>
+<footer class="row"><span>VoiceMorph AI &nbsp; / &nbsp; Speech processing</span><a href="/results.csv">↓ Results CSV</a></footer>
+</main>
+<dialog id="samples"><div class="row"><h2 id="dialogTitle">Samples</h2><button id="close">✕</button></div>
+<div id="collect"><p>Save the prepared source as a local WAV. Only save recordings you have permission to keep.</p>
+<select id="language"><option>English</option><option>Urdu</option></select>
+<select id="speaker"><option>Member 1</option><option>Member 2</option></select>
+<button id="confirm" class="primary">Save recording</button></div>
+<div id="list"></div></dialog>
+</body></html>
