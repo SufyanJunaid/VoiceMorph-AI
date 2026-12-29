@@ -45,7 +45,7 @@ function track(el,name,url,buffer,color='#cefc74'){
   el.className='track';
   el.innerHTML='<canvas class="wave" width="880" height="140"></canvas><div class="row"><button class="play" aria-label="Play or pause">▶</button><span></span><time></time></div>';
   const canvas=el.querySelector('canvas'), ctx=canvas.getContext('2d');
-  const audio=new Audio(url), play=el.querySelector('button');
+  const audio=url?new Audio(url):new Audio(), play=el.querySelector('button');
   el.querySelector('span').textContent=name;
   const points=buffer?.getChannelData(0), bars=[];
   for(let i=0;i<110;i++){

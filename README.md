@@ -4,6 +4,29 @@ A voice studio for the Speech Processing course project by Muhammad Sufyan Junai
 
 [Open VoiceMorph AI in your browser](https://sufyanjunaid.github.io/VoiceMorph-AI/)
 
+## Live browser edition
+
+Open the link above in a recent desktop browser, click **Try demo speech**, select a preset and press **Transform voice**. Allow microphone access only if you want to record. The site processes clips locally in a Web Worker. Saved samples and metrics use IndexedDB on this device. Clearing browser site data removes them. Export results you want to keep.
+
+AI Voice downloads approximately 144 MB of OpenVoice V2 weights and ONNX Runtime Web on first use. Short voice clips work best. Inference can take several minutes. The six DSP effects and Custom do not require these files. Use target voices only with permission.
+
+The browser edition uses synchronized overlap-add, filtering, delay networks and a YIN-style pitch estimator. Its sound, processing times and metrics may differ from the Python edition described below. Both use OpenVoice V2. The browser processes long inputs in overlapping chunks to limit memory use.
+
+### Rebuild the browser site
+
+The published static files are on the gh-pages branch. With the local environment and model installed, run these commands from the project root in PowerShell. Node.js and npm are needed for the browser runtime.
+
+```powershell
+.venv\Scripts\python -m pip install onnx==1.24.0 onnxscript==0.7.2
+npm.cmd install --prefix .testing onnxruntime-web@1.22.0
+.venv\Scripts\python export_web.py
+.venv\Scripts\python build_web.py
+curl.exe -fsSL https://raw.githubusercontent.com/microsoft/onnxruntime/v1.22.0/LICENSE -o .testing/site/ONNX-LICENSE.txt
+.venv\Scripts\python -m http.server 7891 --bind 127.0.0.1 --directory .testing/site
+```
+
+Preview at http://127.0.0.1:7891/. The generated directory contains the static files and third-party licenses. GitHub Pages serves the root of gh-pages. Only publish the contents of the generated site directory. Keep the local data folder, personal recordings, environment, proposal and private credentials out of Git.
+
 ## Run on Windows
 
 Install 64-bit Python 3.13 with the py launcher and run setup.cmd for the first installation. Double-click **Start VoiceMorph.cmd** and keep its console open. Open http://127.0.0.1:7860 in Chrome or Edge if the browser does not appear. Press Ctrl+C in the console to stop. Initial setup needs internet. Audio processing runs locally.
